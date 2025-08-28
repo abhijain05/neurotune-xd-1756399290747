@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="EmployeeOnboardingView">
+    <Title>Employee Onboarding Form</Title>
+    <FormContainer id="formContainerPersonal">
+      <FormElement id="formElementName">
+        <Label text="Name" id="labelName"/>
+        <InputField id="inputFieldName" value="{/EmployeeOnboarding/Name}"/>
+      </FormElement>
+      <FormElement id="formElementEmail">
+        <Label text="Email" id="labelEmail"/>
+        <InputField id="inputFieldEmail" value="{/EmployeeOnboarding/Email}"/>
+      </FormElement>
+      <FormElement id="formElementPhone">
+        <Label text="Phone" id="labelPhone"/>
+        <InputField id="inputFieldPhone" value="{/EmployeeOnboarding/Phone}"/>
+      </FormElement>
+      <FormElement id="formElementAddress">
+        <Label text="Address" id="labelAddress"/>
+        <InputField id="inputFieldAddress" value="{/EmployeeOnboarding/Address}"/>
+      </FormElement>
+    </FormContainer>
+    <FormContainer id="formContainerJobDetails">
+      <FormElement id="formElementDepartment">
+        <Label text="Department" id="labelDepartment"/>
+        <DropDownByKey id="dropDownDepartment" key="{/EmployeeOnboarding/Department}" text="{/EmployeeOnboarding/DepartmentText}"/>
+      </FormElement>
+      <FormElement id="formElementPosition">
+        <Label text="Position" id="labelPosition"/>
+        <InputField id="inputFieldPosition" value="{/EmployeeOnboarding/Position}"/>
+      </FormElement>
+      <FormElement id="formElementStartDate">
+        <Label text="Start Date" id="labelStartDate"/>
+        <InputField id="inputFieldStartDate" value="{/EmployeeOnboarding/StartDate}"/>
+      </FormElement>
+      <FormElement id="formElementSalary">
+        <Label text="Salary" id="labelSalary"/>
+        <InputField id="inputFieldSalary" value="{/EmployeeOnboarding/Salary}"/>
+      </FormElement>
+    </FormContainer>
+    <FormContainer id="formContainerEmergencyContact">
+      <!-- Add Emergency Contact fields similarly to personal information -->
+      </FormContainer>
+    <FormContainer id="formContainerDocuments">
+      <!--  Add document upload components here.  WebDynpro doesn't have direct upload, this would likely involve a custom control or integration with a backend service. -->
+      <Label text="ID Document" id="labelIdDocument"/>
+      <TextView id="textViewIdDocument" text="{/EmployeeOnboarding/IdDocumentPath}"/>  <!-- Placeholder -->
+      <Label text="Contract" id="labelContract"/>
+      <TextView id="textViewContract" text="{/EmployeeOnboarding/ContractPath}"/> <!-- Placeholder -->
+    </FormContainer>
+    <Button id="buttonSubmit" text="Submit" press="onSubmit"/>
+    <MessageArea id="messageArea"/>
+  </View>
+  <Controller name="EmployeeOnboardingViewController">
+    <method name="onSubmit">
+      <![CDATA[
+        //Implementation to handle form submission and data persistence.
+        //This would typically involve calling a backend service to save the data.
+        wdContext.currentContextElement().save();
+        wdComponentAPI.getMessageManager().reportSuccess("Data submitted successfully!");
+      ]]>
+    </method>
+  </Controller>
+</WebDynpro>
